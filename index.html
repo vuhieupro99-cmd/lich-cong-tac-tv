@@ -1132,21 +1132,15 @@ THỨ HAI - 23/11/2026
       return 'upcoming';
     }
 
-    // Tự tính tuần hiện tại theo chuẩn ISO (tuần bắt đầu Thứ Hai), VD: "49 (TỪ 30/11 ĐẾN 06/12/2026)"
+    // Tự tính tuần hiện tại (Thứ Hai đến Chủ Nhật), VD: "TỪ 30/11 ĐẾN 06/12/2026"
     function buildCurrentWeekString(now = new Date()) {
       const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
       const sunday = new Date(monday);
       sunday.setDate(monday.getDate() + 6);
 
-      // Tuần ISO: tuần chứa ngày Thứ Năm thuộc năm nào thì tính cho năm đó
-      const thursday = new Date(monday);
-      thursday.setDate(monday.getDate() + 3);
-      const jan1 = new Date(thursday.getFullYear(), 0, 1);
-      const weekNo = Math.floor(Math.round((thursday - jan1) / 86400000) / 7) + 1;
-
       const fmt = (d) => `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
-      return `${weekNo} (TỪ ${fmt(monday)} ĐẾN ${fmt(sunday)}/${sunday.getFullYear()})`;
+      return `TỪ ${fmt(monday)} ĐẾN ${fmt(sunday)}/${sunday.getFullYear()}`;
     }
 
     // Dùng chuỗi tuần nhập trên Google Sheets nếu còn hiệu lực; để trống, ghi "AUTO" hoặc đã qua ngày kết thúc thì tự tính
